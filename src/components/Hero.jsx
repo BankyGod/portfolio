@@ -107,7 +107,7 @@ export default function Hero({ site }) {
           />
           <img
             src={assetUrl('images/michael-owusu-hero.png')}
-            alt={`${site.name} — Frontend Developer`}
+            alt={`${site.name} — Software Engineer`}
             className="relative z-10 mx-auto h-auto w-full max-w-[24rem] object-contain object-bottom drop-shadow-[0_28px_55px_rgba(0,0,0,0.55)] lg:max-w-[28rem]"
             width={800}
             height={1000}

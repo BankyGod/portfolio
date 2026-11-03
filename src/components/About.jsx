@@ -6,7 +6,7 @@ export default function About({ about, site }) {
     { Icon: FaMapMarkerAlt, label: 'Location', value: 'Ghana · Remote' },
     { Icon: FaEnvelope, label: 'Email', value: site.email, href: `mailto:${site.email}` },
     { Icon: FaBriefcase, label: 'Status', value: 'Open to opportunities' },
-    { Icon: FaGlobe, label: 'Focus', value: 'Web & mobile frontend' },
+    { Icon: FaGlobe, label: 'Focus', value: 'Web, mobile & product' },
   ]
 
   return (

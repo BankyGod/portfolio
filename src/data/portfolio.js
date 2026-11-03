@@ -7,14 +7,14 @@ import { assetUrl } from '../utils/assetUrl'
 
 export const site = {
   name: 'Michael Owusu',
-  title: 'Frontend Developer',
+  title: 'Software Engineer',
   location: 'Ghana · Open to remote',
   email: 'owusumichael0573@gmail.com',
   github: 'https://github.com/BankyGod',
   linkedin: 'https://linkedin.com/in/michael-owusu-41b162296',
   resumeUrl: assetUrl('Michael-Owusu-Resume.pdf'),
   tagline:
-    'I build clean, responsive interfaces and ship production-ready mobile and web experiences.',
+    'I design and ship production web and mobile products — from interface to API — with a practical AI-assisted workflow.',
   socials: {
     linkedin: 'https://linkedin.com/in/michael-owusu-41b162296',
     github: 'https://github.com/BankyGod',
@@ -45,7 +45,7 @@ export const projects = [
     id: 'autobus',
     name: 'Autobus',
     year: '2024–2025',
-    role: 'Frontend Developer · Mobile app',
+    role: 'Software Engineer · Mobile app',
     pitch:
       'AI-powered business automation for African enterprises — order management and social media integration in one platform.',
     stack: ['Flutter', 'Dart', 'Mobile UI', 'API integration'],
@@ -105,7 +105,7 @@ export const projects = [
     id: 'nexus',
     name: 'Nexus Asset Management',
     year: '2026',
-    role: 'Frontend Developer · Mobile app',
+    role: 'Software Engineer · Mobile app',
     pitch:
       'Mobile app for managing company assets in the field — scan barcodes, check assets in and out, log maintenance, run inventory, and stay on top of approvals.',
     stack: ['Flutter', 'Dart', 'Mobile UI', 'API integration'],
@@ -187,11 +187,11 @@ export const skills = [
 
 export const experience = [
   {
-    role: 'Frontend Developer',
+    role: 'Software Engineer',
     org: 'Greenbrain Technology',
     period: 'June 2026 — Present',
     detail:
-      'Building and shipping frontend interfaces for production web and mobile experiences, including Autobus and Nexus.',
+      'Building and shipping production web and mobile experiences — interfaces, API integration, and release — including Autobus and Nexus.',
   },
   {
     role: 'IT Intern · Server Room',

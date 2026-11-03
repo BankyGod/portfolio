@@ -17,7 +17,7 @@ export default function BrandLogo({ size = 40, showWordmark = false, name = 'Mic
             {name}
           </span>
           <span className="mt-1 block text-[10px] font-semibold tracking-[0.16em] text-accent-soft uppercase">
-            Frontend Developer
+            Software Engineer
           </span>
         </span>
       ) : null}

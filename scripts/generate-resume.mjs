@@ -66,7 +66,7 @@ function bullets(items) {
 // Header
 doc.fillColor(ink).font('Helvetica-Bold').fontSize(24).text('Michael Owusu')
 doc.moveDown(0.15)
-doc.fillColor(accent).font('Helvetica-Bold').fontSize(12).text('Frontend Developer')
+doc.fillColor(accent).font('Helvetica-Bold').fontSize(12).text('Software Engineer')
 doc.moveDown(0.3)
 doc.fillColor(mist).font('Helvetica').fontSize(9.5)
 doc.text('Accra, Ghana · Open to remote')
@@ -75,19 +75,19 @@ doc.text('linkedin.com/in/michael-owusu-41b162296  ·  github.com/BankyGod')
 doc.moveDown(0.45)
 doc.fillColor(slate).font('Helvetica').fontSize(10)
 doc.text(
-  'Frontend developer focused on shipping clean, responsive web and mobile interfaces. Experienced with React and Flutter, with production apps live on Google Play. Final-year IT student at Ghana Communication Technology University.',
+  'Software engineer focused on shipping production web and mobile products — interfaces, API integration, and release. Experienced with React, Flutter, Node.js, and PostgreSQL, with apps live on Google Play. Final-year IT student at Ghana Communication Technology University and co-founder of Amikalex Technology.',
   { lineGap: 1.5 }
 )
 
 sectionTitle('Experience')
 
 jobHeader('Greenbrain Technology', 'June 2026 — Present')
-doc.fillColor(slate).font('Helvetica-Bold').fontSize(10).text('Frontend Developer')
+doc.fillColor(slate).font('Helvetica-Bold').fontSize(10).text('Software Engineer')
 doc.moveDown(0.15)
 bullets([
-  'Build and ship production frontend interfaces for web and mobile products.',
-  'Collaborate with the team to deliver polished UI flows, API-connected screens, and Play Store releases.',
-  'Contribute to products including Autobus and Nexus Asset Management.',
+  'Build and ship production web and mobile experiences, including Autobus and Nexus.',
+  'Deliver polished UI flows, API-connected screens, and Play Store releases with the team.',
+  'Contribute across product execution from interface work to integration and deployment.',
 ])
 
 doc.moveDown(0.35)
@@ -101,16 +101,16 @@ bullets([
 
 sectionTitle('Projects')
 
-jobHeader('Autobus', 'Frontend Developer · Flutter')
+jobHeader('Autobus', 'Software Engineer · Flutter')
 bullets([
-  'Built the mobile app frontend for an AI-powered business automation platform for African enterprises.',
-  'Implemented UI flows for onboarding, operations, and day-to-day business tasks; shipped on Google Play.',
+  'Built the mobile app experience for an AI-powered business automation platform for African enterprises.',
+  'Implemented UI flows and API-connected screens for onboarding and operations; shipped on Google Play.',
 ])
 
 doc.moveDown(0.35)
-jobHeader('Nexus Asset Management', 'Frontend Developer · Flutter')
+jobHeader('Nexus Asset Management', 'Software Engineer · Flutter')
 bullets([
-  'Developed the Flutter frontend for a field-ready asset management app (dashboard, asset detail, modules, sign-in).',
+  'Developed the Flutter app for field-ready asset management (dashboard, asset detail, modules, sign-in).',
   'Connected screens to backend APIs for live asset data, tracking, and operations; published on Google Play.',
 ])
 

@@ -3,16 +3,18 @@ import { Link, useLocation } from 'react-router'
 import BrandLogo from './BrandLogo'
 
 const links = [
-  { href: '/#work', id: 'work', label: 'Work' },
+  { href: '/#top', id: 'top', label: 'Home' },
   { href: '/#about', id: 'about', label: 'About' },
-  { href: '/#skills', id: 'skills', label: 'Skills' },
+  { href: '/#skills', id: 'skills', label: 'Services' },
+  { href: '/#work', id: 'work', label: 'Projects' },
   { href: '/#experience', id: 'experience', label: 'Experience' },
   { href: '/#contact', id: 'contact', label: 'Contact' },
 ]
 
-export default function Navbar({ name, resumeUrl }) {
+export default function Navbar({ name, resumeUrl, email }) {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('')
+  const [active, setActive] = useState('top')
+  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
   const isHome = location.pathname === '/'
 
@@ -26,11 +28,10 @@ export default function Navbar({ name, resumeUrl }) {
   }, [location.pathname, location.hash])
 
   useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth >= 1024) setOpen(false)
-    }
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
@@ -59,58 +60,59 @@ export default function Navbar({ name, resumeUrl }) {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[13.5rem] flex-col justify-between border-r border-line bg-paper/90 px-7 py-8 backdrop-blur-md lg:flex">
-        <div>
-          <BrandLogo name={name} size={44} showWordmark />
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+          scrolled || open
+            ? 'border-b border-line bg-navy/90 backdrop-blur-md'
+            : 'border-b border-transparent bg-transparent'
+        }`}
+      >
+        <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 pt-[env(safe-area-inset-top)] sm:px-8 lg:px-10">
+          <BrandLogo name={name} size={40} showWordmark />
 
-          <nav className="mt-14 flex flex-col gap-4" aria-label="Primary">
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {links.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
                 data-active={isHome && active === link.id}
-                className="rail-link pl-2 text-sm font-semibold"
+                className="nav-link text-sm font-medium"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-        </div>
 
-        <div className="space-y-3">
-          <a
-            href={resumeUrl}
-            download="Michael-Owusu-Resume.pdf"
-            className="inline-flex text-sm font-bold text-accent underline decoration-accent/30 underline-offset-4 transition hover:decoration-accent"
-          >
-            Resume
-          </a>
-          <p className="text-xs leading-relaxed text-mist">{name}</p>
-        </div>
-      </aside>
+          <div className="flex items-center gap-3">
+            <a
+              href={`mailto:${email}`}
+              className="hidden min-h-10 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-white transition hover:bg-accent-bright sm:inline-flex"
+            >
+              Hire Me
+            </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b border-line bg-paper/95 px-5 pt-[env(safe-area-inset-top)] backdrop-blur-md lg:hidden">
-        <BrandLogo name={name} size={36} />
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center border border-line text-ink"
-          aria-expanded={open}
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="flex w-4 flex-col gap-1.5">
-            <span
-              className={`h-px w-full bg-current transition ${open ? 'translate-y-[3.5px] rotate-45' : ''}`}
-            />
-            <span
-              className={`h-px w-full bg-current transition ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`}
-            />
-          </span>
-        </button>
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink lg:hidden"
+              aria-expanded={open}
+              aria-label="Toggle menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="flex w-4 flex-col gap-1.5">
+                <span
+                  className={`h-px w-full bg-current transition ${open ? 'translate-y-[3.5px] rotate-45' : ''}`}
+                />
+                <span
+                  className={`h-px w-full bg-current transition ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`}
+                />
+              </span>
+            </button>
+          </div>
+        </div>
       </header>
 
       {open ? (
-        <div className="fixed inset-0 z-40 overflow-y-auto bg-paper px-5 pt-24 pb-10 lg:hidden">
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-navy px-5 pt-24 pb-10 lg:hidden">
           <nav className="flex flex-col gap-5" aria-label="Mobile">
             {links.map((link) => (
               <Link
@@ -123,9 +125,16 @@ export default function Navbar({ name, resumeUrl }) {
               </Link>
             ))}
             <a
+              href={`mailto:${email}`}
+              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-base font-semibold text-white"
+              onClick={() => setOpen(false)}
+            >
+              Hire Me
+            </a>
+            <a
               href={resumeUrl}
               download="Michael-Owusu-Resume.pdf"
-              className="mt-4 inline-flex min-h-11 items-center text-base font-bold text-accent"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-soft"
               onClick={() => setOpen(false)}
             >
               Download resume →

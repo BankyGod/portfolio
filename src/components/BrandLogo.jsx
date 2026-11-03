@@ -9,15 +9,15 @@ export default function BrandLogo({ size = 40, showWordmark = false, name = 'Mic
         alt=""
         width={size}
         height={size}
-        className="block shrink-0 rounded-[0.65rem]"
+        className="block shrink-0"
       />
       {showWordmark ? (
         <span className="min-w-0">
-          <span className="block font-display text-base font-extrabold leading-none tracking-tight text-ink">
-            {name.split(' ')[0]}
+          <span className="block font-display text-[15px] font-bold leading-none tracking-tight text-ink">
+            {name}
           </span>
-          <span className="mt-1 block text-[10px] font-semibold tracking-[0.18em] text-mist uppercase">
-            Portfolio
+          <span className="mt-1 block text-[10px] font-semibold tracking-[0.16em] text-accent-soft uppercase">
+            Frontend Developer
           </span>
         </span>
       ) : null}

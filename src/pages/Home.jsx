@@ -16,19 +16,17 @@ import Footer from '../components/Footer'
 
 export default function Home() {
   return (
-    <div className="min-h-svh bg-canvas">
-      <Navbar name={site.name} resumeUrl={site.resumeUrl} />
-      <div className="lg:pl-[13.5rem]">
-        <main>
-          <Hero site={site} />
-          <Work projects={projects} />
-          <About about={about} />
-          <Skills skills={skills} />
-          <Experience experience={experience} />
-          <Contact site={site} />
-        </main>
-        <Footer name={site.name} />
-      </div>
+    <div className="min-h-svh bg-navy">
+      <Navbar name={site.name} resumeUrl={site.resumeUrl} email={site.email} />
+      <main>
+        <Hero site={site} />
+        <About about={about} site={site} />
+        <Skills skills={skills} />
+        <Work projects={projects} />
+        <Experience experience={experience} />
+        <Contact site={site} />
+      </main>
+      <Footer name={site.name} />
     </div>
   )
 }

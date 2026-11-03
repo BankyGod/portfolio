@@ -5,100 +5,113 @@ const ease = [0.22, 1, 0.36, 1]
 
 export default function Hero({ site }) {
   const reduceMotion = useReducedMotion()
+  const heroImage = `url(${assetUrl('images/hero-bg.jpg')})`
 
   const item = reduceMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 24 },
+        initial: { opacity: 0, y: 22 },
         animate: { opacity: 1, y: 0 },
       }
 
   return (
     <section
       id="top"
-      className="mesh-hero relative flex min-h-svh flex-col justify-center overflow-hidden px-5 pb-16 pt-24 sm:px-8 lg:px-12 lg:pb-20 lg:pt-16"
+      className="hero-scene relative flex min-h-svh items-end overflow-hidden px-5 pb-16 pt-28 sm:items-center sm:px-8 sm:pb-20 lg:px-10 lg:pt-24"
+      style={{ '--hero-image': heroImage }}
     >
-      <div className="relative mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-        <div>
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+        <div className="relative z-10 max-w-xl">
           <motion.p
-            className="text-sm font-semibold tracking-[0.22em] text-accent uppercase"
+            className="text-sm font-semibold text-accent-soft"
             {...item}
-            transition={{ duration: 0.65, ease }}
+            transition={{ duration: 0.6, ease }}
           >
-            {site.location}
+            Hello, I&apos;m
           </motion.p>
 
           <motion.h1
-            className="mt-5 font-display text-[clamp(2.75rem,9vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-ink"
+            className="mt-3 font-display text-[clamp(2.8rem,8vw,4.75rem)] font-extrabold leading-[1.05] tracking-tight text-ink"
             {...item}
-            transition={{ duration: 0.75, delay: 0.08, ease }}
+            transition={{ duration: 0.7, delay: 0.05, ease }}
           >
             {site.name}
           </motion.h1>
 
           <motion.p
-            className="mt-4 font-display text-xl font-medium text-slate sm:text-2xl"
+            className="mt-3 font-display text-[clamp(1.4rem,4vw,2.25rem)] font-bold text-accent-bright"
             {...item}
-            transition={{ duration: 0.7, delay: 0.16, ease }}
+            transition={{ duration: 0.7, delay: 0.1, ease }}
           >
             {site.title}
           </motion.p>
 
           <motion.p
-            className="mt-6 max-w-xl text-base leading-relaxed text-mist sm:text-lg"
+            className="mt-5 max-w-md text-[15px] leading-relaxed text-slate sm:text-base"
             {...item}
-            transition={{ duration: 0.7, delay: 0.24, ease }}
+            transition={{ duration: 0.7, delay: 0.16, ease }}
           >
             {site.tagline}
           </motion.p>
 
           <motion.div
-            className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap"
+            className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
             {...item}
-            transition={{ duration: 0.7, delay: 0.32, ease }}
+            transition={{ duration: 0.7, delay: 0.22, ease }}
           >
             <a
-              href={`mailto:${site.email}`}
-              className="inline-flex min-h-11 items-center justify-center bg-ink px-5 py-3 text-sm font-bold text-paper transition hover:bg-deep"
-            >
-              Email me
-            </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center border border-ink/20 bg-paper/70 px-5 py-3 text-sm font-bold text-ink transition hover:border-ink/40"
-            >
-              LinkedIn
-            </a>
-            <a
               href="#work"
-              className="inline-flex min-h-11 items-center justify-center px-2 py-3 text-sm font-bold text-accent transition hover:text-ink sm:justify-start"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-sm font-semibold text-white transition hover:bg-accent-bright"
             >
-              See work ↓
+              View My Work
+              <span aria-hidden="true">→</span>
             </a>
+            <a
+              href="#contact"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/25 bg-white/5 px-6 text-sm font-semibold text-ink backdrop-blur-sm transition hover:border-white/45 hover:bg-white/10"
+            >
+              Contact Me
+            </a>
+          </motion.div>
+
+          <motion.div
+            className="mt-10 border-t border-white/10 pt-5"
+            {...item}
+            transition={{ duration: 0.7, delay: 0.28, ease }}
+          >
+            <p className="text-xs font-semibold tracking-[0.16em] text-mute uppercase">
+              Shipped with
+            </p>
+            <ul className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {['Greenbrain', 'Amikalex', 'Autobus', 'Nexus', 'Google Play'].map((brand) => (
+                <li
+                  key={brand}
+                  className="font-display text-sm font-bold tracking-wide text-white/45 transition hover:text-white/80 sm:text-[15px]"
+                >
+                  {brand}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </div>
 
         <motion.div
-          className="relative mx-auto w-full max-w-[18rem] sm:max-w-[20rem] lg:max-w-[22rem]"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease }}
+          className="relative mx-auto flex w-full max-w-[22rem] items-end justify-center sm:max-w-[26rem] lg:max-w-none"
+          initial={reduceMotion ? false : { opacity: 0, x: 28 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.85, delay: 0.15, ease }}
         >
           <div
-            className="pointer-events-none absolute -inset-4 rounded-full bg-accent/20 blur-2xl"
+            className="pointer-events-none absolute inset-x-10 bottom-4 h-1/3 rounded-full bg-accent/25 blur-3xl"
             aria-hidden="true"
           />
-          <div className="relative aspect-square overflow-hidden rounded-full border-[3px] border-accent/40 bg-paper shadow-[0_20px_50px_rgba(16,20,28,0.14)] ring-4 ring-paper">
-            <img
-              src={assetUrl('images/michael-owusu.png')}
-              alt={`${site.name} — Frontend Developer`}
-              className="h-full w-full object-cover object-[center_20%]"
-              width={800}
-              height={800}
-            />
-          </div>
+          <img
+            src={assetUrl('images/michael-owusu-hero.png')}
+            alt={`${site.name} — Frontend Developer`}
+            className="relative z-10 mx-auto h-auto w-full max-w-[24rem] object-contain object-bottom drop-shadow-[0_28px_55px_rgba(0,0,0,0.55)] lg:max-w-[28rem]"
+            width={800}
+            height={1000}
+          />
         </motion.div>
       </div>
     </section>

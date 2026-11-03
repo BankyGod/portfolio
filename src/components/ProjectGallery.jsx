@@ -34,14 +34,14 @@ export default function ProjectGallery({ images = [], projectName }) {
     <div>
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
             Product gallery
           </h2>
-          <p className="mt-2 text-sm text-mist">
+          <p className="mt-2 text-sm text-mute">
             Screens from the {projectName} mobile experience.
           </p>
         </div>
-        <p className="hidden text-xs font-semibold tracking-[0.18em] text-mist uppercase sm:block">
+        <p className="hidden text-xs font-semibold tracking-[0.18em] text-accent-soft uppercase sm:block">
           {images.length} shots
         </p>
       </div>

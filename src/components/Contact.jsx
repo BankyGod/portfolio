@@ -31,7 +31,9 @@ export default function Contact({ site }) {
             className="cta-scene overflow-hidden rounded-2xl px-7 py-14 text-center sm:px-12 sm:py-16"
             style={{ '--cta-image': ctaImage }}
           >
-            <p className="text-sm font-semibold text-accent-soft">Contact</p>
+            <p className="text-xs font-semibold tracking-[0.18em] text-accent-soft uppercase">
+              Contact
+            </p>
             <h2 className="mt-3 font-display text-[clamp(2rem,5vw,3.2rem)] font-bold tracking-tight text-ink">
               Let&apos;s work together
             </h2>

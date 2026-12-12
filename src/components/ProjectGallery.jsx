@@ -63,7 +63,7 @@ export default function ProjectGallery({ images = [], projectName }) {
 
       {isOpen && activeImage ? (
         <motion.div
-          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-ink/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-navy/95 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label="Image preview"
@@ -73,27 +73,30 @@ export default function ProjectGallery({ images = [], projectName }) {
         >
           <button
             type="button"
-            className="absolute top-4 right-4 z-10 inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-bold text-paper"
+            className="absolute top-4 right-4 z-10 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-panel/80 px-3.5 text-sm font-semibold text-ink transition hover:border-white/35 hover:bg-panel"
             onClick={() => setActiveIndex(null)}
           >
             Close ✕
           </button>
 
           <motion.div
-            className="max-h-[70svh] w-full max-w-sm sm:max-w-md"
+            className="flex w-full max-w-sm flex-col items-center sm:max-w-md"
             onClick={(event) => event.stopPropagation()}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
             <img
               src={activeImage.src}
               alt={activeImage.alt}
-              className="max-h-[65svh] w-full rounded-lg object-contain"
+              className="max-h-[68svh] w-auto max-w-full rounded-xl border border-white/15 object-contain shadow-2xl"
             />
-            <p className="mt-4 text-center text-sm font-semibold text-paper">
-              {activeImage.caption}
-            </p>
+            <div className="mt-4 flex flex-col items-center gap-1 text-center">
+              <p className="text-sm font-semibold text-ink">{activeImage.caption}</p>
+              <p className="text-xs font-medium text-mute">
+                {activeIndex + 1} / {images.length}
+              </p>
+            </div>
           </motion.div>
 
           {images.length > 1 ? (
@@ -103,7 +106,7 @@ export default function ProjectGallery({ images = [], projectName }) {
             >
               <button
                 type="button"
-                className="inline-flex min-h-11 flex-1 items-center justify-center border border-white/20 px-3 text-sm font-bold text-paper"
+                className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-panel/80 px-4 text-sm font-semibold text-ink transition hover:border-accent hover:bg-accent hover:text-white"
                 onClick={() =>
                   setActiveIndex((index) => (index - 1 + images.length) % images.length)
                 }
@@ -112,7 +115,7 @@ export default function ProjectGallery({ images = [], projectName }) {
               </button>
               <button
                 type="button"
-                className="inline-flex min-h-11 flex-1 items-center justify-center border border-white/20 px-3 text-sm font-bold text-paper"
+                className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-panel/80 px-4 text-sm font-semibold text-ink transition hover:border-accent hover:bg-accent hover:text-white"
                 onClick={() => setActiveIndex((index) => (index + 1) % images.length)}
               >
                 Next →

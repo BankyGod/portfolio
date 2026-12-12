@@ -86,9 +86,26 @@
     transition: color 0.2s ease;
   }
 
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 9999px;
+    background: var(--color-accent-bright);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s ease;
+  }
+
   .nav-link:hover,
   .nav-link[data-active='true'] {
     color: #ffffff;
+  }
+
+  .nav-link[data-active='true']::after {
+    transform: scaleX(1);
   }
 
   .service-card {
@@ -102,7 +119,7 @@
   }
 
   .project-card {
-    transition: transform 0.25s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
   .project-card:hover {
@@ -135,11 +152,17 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 0;
+    border: 1px solid var(--color-line);
     border-radius: 0.9rem;
     background: var(--color-panel);
     cursor: zoom-in;
     text-align: left;
+    transition: border-color 0.25s ease;
+  }
+
+  .masonry-pin:hover,
+  .masonry-pin:focus-visible {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
   }
 
   .masonry-pin img {
@@ -155,7 +178,7 @@
     inset-inline: 0;
     bottom: 0;
     padding: 2.5rem 0.9rem 0.9rem;
-    background: linear-gradient(to top, rgba(5, 10, 20, 0.9), transparent);
+    background: linear-gradient(to top, rgba(5, 10, 20, 0.92), transparent);
     color: #fff;
     font-size: 0.75rem;
     font-weight: 600;
@@ -168,6 +191,13 @@
   .masonry-pin:focus-visible .masonry-pin-caption {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  @media (hover: none) {
+    .masonry-pin-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .masonry-pin:hover img,

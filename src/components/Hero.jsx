@@ -83,7 +83,7 @@ export default function Hero({ site }) {
               Shipped with
             </p>
             <ul className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-              {['Greenbrain', 'Amikalex', 'Autobus', 'Nexus', 'Google Play'].map((brand) => (
+              {['Greenbrain', 'Autobus', 'Nexus', 'Google Play'].map((brand) => (
                 <li
                   key={brand}
                   className="font-display text-sm font-bold tracking-wide text-white/45 transition hover:text-white/80 sm:text-[15px]"
@@ -108,9 +108,10 @@ export default function Hero({ site }) {
           <img
             src={assetUrl('images/michael-owusu-hero.png')}
             alt={`${site.name} — Software Engineer`}
-            className="relative z-10 mx-auto h-auto w-full max-w-[24rem] object-contain object-bottom drop-shadow-[0_28px_55px_rgba(0,0,0,0.55)] lg:max-w-[28rem]"
-            width={800}
-            height={1000}
+            className="relative z-10 mx-auto h-auto w-full max-w-[24rem] object-contain object-bottom drop-shadow-[0_28px_55px_rgba(0,0,0,0.55)] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] lg:max-w-[28rem]"
+            width={819}
+            height={819}
+            fetchPriority="high"
           />
         </motion.div>
       </div>

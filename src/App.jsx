@@ -30,16 +30,33 @@ function ScrollManager() {
 
     if (hash) {
       const id = hash.slice(1)
-      const el = document.getElementById(id)
-      if (el) {
-        requestAnimationFrame(() => {
+      let cancelled = false
+      let frameId = 0
+      const startedAt = performance.now()
+
+      const tryScroll = () => {
+        if (cancelled) return
+        const el = document.getElementById(id)
+        if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        })
-        return
+          return
+        }
+        if (performance.now() - startedAt < 1000) {
+          frameId = requestAnimationFrame(tryScroll)
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+        }
+      }
+
+      frameId = requestAnimationFrame(tryScroll)
+      return () => {
+        cancelled = true
+        cancelAnimationFrame(frameId)
       }
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    return undefined
   }, [pathname, hash, search, navigate])
 
   return null
@@ -56,6 +73,7 @@ function AnimatedRoutes() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/work/:projectId" element={<ProjectDetail />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </PageTransition>
       </AnimatePresence>

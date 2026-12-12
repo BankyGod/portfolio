@@ -5,6 +5,7 @@ import Navbar from './Navbar'
 import Footer from './Footer'
 import ProjectGallery from './ProjectGallery'
 import ScrollReveal from './ScrollReveal'
+import StackGrid from './StackGrid'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -14,25 +15,29 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <div className="min-h-svh bg-navy">
-        <Navbar name={site.name} resumeUrl={site.resumeUrl} email={site.email} />
-        <div className="flex min-h-svh flex-col justify-center px-5">
+      <div className="flex min-h-svh flex-col bg-navy">
+        <Navbar resumeUrl={site.resumeUrl} email={site.email} />
+        <main className="flex flex-1 flex-col justify-center px-5 py-28">
           <div className="mx-auto max-w-3xl">
             <h1 className="font-display text-4xl font-bold text-ink">Project not found</h1>
-            <Link to="/#work" className="mt-6 inline-flex text-sm font-semibold text-accent-soft">
+            <Link
+              to="/#work"
+              className="mt-6 inline-flex text-sm font-semibold text-accent-soft transition hover:text-ink"
+            >
               ← Back to projects
             </Link>
           </div>
-        </div>
+        </main>
+        <Footer name={site.name} />
       </div>
     )
   }
 
-  const cover = project.gallery?.[0]
+  const showcaseScreens = (project.gallery || []).slice(0, 3)
 
   return (
-    <div className="min-h-svh bg-navy">
-      <Navbar name={site.name} resumeUrl={site.resumeUrl} email={site.email} />
+    <div id="top" className="min-h-svh bg-navy">
+      <Navbar resumeUrl={site.resumeUrl} email={site.email} />
       <main>
         <section className="bg-navy-2 px-5 pb-12 pt-28 sm:px-8 lg:px-10 lg:pt-32">
           <div className="mx-auto max-w-6xl">
@@ -48,7 +53,7 @@ export default function ProjectDetail() {
                 ← Back to projects
               </Link>
 
-              <p className="mt-8 text-sm font-semibold text-accent-soft">
+              <p className="mt-8 text-xs font-semibold tracking-[0.18em] text-accent-soft uppercase">
                 Case study · {project.year}
               </p>
               <h1 className="mt-3 font-display text-[clamp(2.2rem,6vw,4rem)] font-extrabold leading-tight tracking-tight text-ink">
@@ -74,18 +79,38 @@ export default function ProjectDetail() {
               </div>
             </motion.div>
 
-            {cover ? (
+            {showcaseScreens.length ? (
               <motion.div
-                className="mt-10 overflow-hidden rounded-2xl border border-line"
+                className="relative mt-10 flex items-center justify-center gap-4 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#132038] via-panel-2 to-navy px-5 py-8 sm:gap-7 sm:px-10 sm:py-12"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.1, ease }}
               >
-                <img
-                  src={cover.src}
-                  alt={cover.alt}
-                  className="max-h-[28rem] w-full object-cover object-top"
+                <div
+                  className="pointer-events-none absolute inset-x-1/4 bottom-0 h-1/2 rounded-full bg-accent/20 blur-3xl"
+                  aria-hidden="true"
                 />
+                {showcaseScreens[1] ? (
+                  <img
+                    src={showcaseScreens[1].src}
+                    alt={showcaseScreens[1].alt}
+                    className="relative hidden h-[19rem] w-auto rounded-2xl border border-white/10 object-contain opacity-85 shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:block md:h-[22rem]"
+                  />
+                ) : null}
+                {showcaseScreens[0] ? (
+                  <img
+                    src={showcaseScreens[0].src}
+                    alt={showcaseScreens[0].alt}
+                    className="relative z-10 h-[21rem] w-auto rounded-2xl border border-white/15 object-contain shadow-[0_24px_55px_rgba(0,0,0,0.6)] sm:h-[23rem] md:h-[26rem]"
+                  />
+                ) : null}
+                {showcaseScreens[2] ? (
+                  <img
+                    src={showcaseScreens[2].src}
+                    alt={showcaseScreens[2].alt}
+                    className="relative hidden h-[19rem] w-auto rounded-2xl border border-white/10 object-contain opacity-85 shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:block md:h-[22rem]"
+                  />
+                ) : null}
               </motion.div>
             ) : null}
           </div>
@@ -144,16 +169,7 @@ export default function ProjectDetail() {
 
             <ScrollReveal>
               <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Stack</h2>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-lg border border-line bg-panel px-3 py-1.5 text-sm font-semibold text-slate"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              <StackGrid items={project.stack} columns="row" className="mt-5" />
             </ScrollReveal>
 
             <ScrollReveal>

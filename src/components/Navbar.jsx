@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import BrandLogo from './BrandLogo'
 
 const links = [
   { href: '/#top', id: 'top', label: 'Home' },
@@ -11,7 +10,7 @@ const links = [
   { href: '/#contact', id: 'contact', label: 'Contact' },
 ]
 
-export default function Navbar({ name, resumeUrl, email }) {
+export default function Navbar({ resumeUrl, email }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('top')
   const [scrolled, setScrolled] = useState(false)
@@ -21,6 +20,26 @@ export default function Navbar({ name, resumeUrl, email }) {
   useEffect(() => {
     document.body.classList.toggle('menu-open', open)
     return () => document.body.classList.remove('menu-open')
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return undefined
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    const media = window.matchMedia('(min-width: 1024px)')
+    const onMediaChange = (event) => {
+      if (event.matches) setOpen(false)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    media.addEventListener('change', onMediaChange)
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      media.removeEventListener('change', onMediaChange)
+    }
   }, [open])
 
   useEffect(() => {
@@ -58,25 +77,43 @@ export default function Navbar({ name, resumeUrl, email }) {
     return () => observer.disconnect()
   }, [isHome])
 
+  const handleNavClick = (event, link) => {
+    setOpen(false)
+    if (!isHome) return
+
+    if (link.id === 'top') {
+      event.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      setActive('top')
+      return
+    }
+
+    const target = document.getElementById(link.id)
+    if (target) {
+      event.preventDefault()
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setActive(link.id)
+    }
+  }
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-300 ${
           scrolled || open
             ? 'border-b border-line bg-navy/90 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
-        <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 pt-[env(safe-area-inset-top)] sm:px-8 lg:px-10">
-          <BrandLogo name={name} size={40} showWordmark />
-
+        <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-end gap-4 px-5 sm:px-8 lg:justify-between lg:px-10">
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {links.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
                 data-active={isHome && active === link.id}
-                className="nav-link text-sm font-medium"
+                onClick={(event) => handleNavClick(event, link)}
+                className="nav-link relative py-1 text-sm font-medium"
               >
                 {link.label}
               </Link>
@@ -93,7 +130,7 @@ export default function Navbar({ name, resumeUrl, email }) {
 
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink lg:hidden"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-line text-ink lg:hidden"
               aria-expanded={open}
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
@@ -118,15 +155,15 @@ export default function Navbar({ name, resumeUrl, email }) {
               <Link
                 key={link.href}
                 to={link.href}
-                className="font-display text-3xl font-bold text-ink"
-                onClick={() => setOpen(false)}
+                className="font-display text-3xl font-bold text-ink transition hover:text-accent-soft"
+                onClick={(event) => handleNavClick(event, link)}
               >
                 {link.label}
               </Link>
             ))}
             <a
               href={`mailto:${email}`}
-              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-base font-semibold text-white"
+              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-base font-semibold text-white transition hover:bg-accent-bright"
               onClick={() => setOpen(false)}
             >
               Hire Me
@@ -134,7 +171,7 @@ export default function Navbar({ name, resumeUrl, email }) {
             <a
               href={resumeUrl}
               download="Michael-Owusu-Resume.pdf"
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-soft"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-soft transition hover:text-ink"
               onClick={() => setOpen(false)}
             >
               Download resume →

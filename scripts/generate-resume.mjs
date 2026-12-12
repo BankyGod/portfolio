@@ -75,7 +75,7 @@ doc.text('linkedin.com/in/michael-owusu-41b162296  ·  github.com/BankyGod')
 doc.moveDown(0.45)
 doc.fillColor(slate).font('Helvetica').fontSize(10)
 doc.text(
-  'Software engineer focused on shipping production web and mobile products — interfaces, API integration, and release. Experienced with React, Flutter, Node.js, and PostgreSQL, with apps live on Google Play. Final-year IT student at Ghana Communication Technology University and co-founder of Amikalex Technology.',
+  'Software engineer focused on shipping production web and mobile products — interfaces, API integration, and release. Experienced with React, Flutter, Node.js, and PostgreSQL, with apps live on Google Play.',
   { lineGap: 1.5 }
 )
 
@@ -116,15 +116,15 @@ bullets([
 
 sectionTitle('Education')
 jobHeader('Ghana Communication Technology University', 'Expected 2026')
-doc.fillColor(slate).font('Helvetica-Bold').fontSize(10).text('BSc Information Technology · Final-year student')
+doc.fillColor(slate).font('Helvetica-Bold').fontSize(10).text('BSc Information Technology')
 
 sectionTitle('Skills')
 doc.fillColor(slate).font('Helvetica').fontSize(10)
 doc.text(
-  'Frontend: React, Vite, Tailwind CSS, JavaScript, HTML, CSS, Flutter, Dart, Responsive UI',
+  'Frontend: React, Next.js, Angular, Vite, Tailwind CSS, JavaScript, HTML, CSS, Flutter, Dart, Responsive UI',
   { paragraphGap: 3 }
 )
-doc.text('Backend & data: Node.js, REST APIs, PostgreSQL, Auth flows', { paragraphGap: 3 })
+doc.text('Backend & data: Node.js, Python, REST APIs, PostgreSQL, Auth flows', { paragraphGap: 3 })
 doc.text('Tools & delivery: Git, Play Store deployment, Vercel / Netlify, Rapid prototyping')
 
 doc.end()

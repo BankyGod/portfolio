@@ -3,7 +3,7 @@ import ScrollReveal, { Stagger, StaggerItem } from './ScrollReveal'
 
 export default function About({ about, site }) {
   const facts = [
-    { Icon: FaMapMarkerAlt, label: 'Location', value: 'Ghana · Remote' },
+    { Icon: FaMapMarkerAlt, label: 'Location', value: site.location },
     { Icon: FaEnvelope, label: 'Email', value: site.email, href: `mailto:${site.email}` },
     { Icon: FaBriefcase, label: 'Status', value: 'Open to opportunities' },
     { Icon: FaGlobe, label: 'Focus', value: 'Web, mobile & product' },
@@ -11,10 +11,12 @@ export default function About({ about, site }) {
 
   return (
     <section id="about" className="scroll-mt-24 bg-navy-2 py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:px-10">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:px-10">
         <div>
           <ScrollReveal>
-            <p className="text-sm font-semibold text-accent-soft">About Me</p>
+            <p className="text-xs font-semibold tracking-[0.18em] text-accent-soft uppercase">
+              About Me
+            </p>
             <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,2.8rem)] font-bold leading-tight tracking-tight text-ink">
               Building solutions that make an impact
             </h2>

@@ -27,7 +27,7 @@ export const site = {
 
 export const about = {
   intro:
-    'Final-year IT student at Ghana Communication Technology University, software developer, and co-founder of Amikalex Technology. I specialize in practical AI automation and scalable web applications built for real users.',
+    'I am a software developer specializing in practical AI automation and scalable web applications built for real users.',
   paragraphs: [
     'What sets me apart is a shipping mindset: combining modern web stacks with AI-driven development workflows to move from problem to deployed product — fast, without cutting corners on architecture.',
     'I am based in Ghana and open to remote software engineering roles, high-value freelance work, and collaborations with early-stage founders who need someone who can own the stack end to end.',
@@ -164,11 +164,23 @@ export const projects = [
 export const skills = [
   {
     group: 'Frontend',
-    items: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'Flutter', 'Dart', 'HTML', 'CSS'],
+    items: [
+      'React',
+      'Next.js',
+      'Angular',
+      'Vite',
+      'Tailwind CSS',
+      'JavaScript',
+      'Responsive UI',
+      'Flutter',
+      'Dart',
+      'HTML',
+      'CSS',
+    ],
   },
   {
     group: 'Backend & data',
-    items: ['Node.js', 'REST APIs', 'Database architecture', 'PostgreSQL', 'Auth flows'],
+    items: ['Node.js', 'Python', 'REST APIs', 'Database architecture', 'PostgreSQL', 'Auth flows'],
   },
   {
     group: 'AI & tooling',

@@ -17,7 +17,7 @@ import Footer from '../components/Footer'
 export default function Home() {
   return (
     <div className="min-h-svh bg-navy">
-      <Navbar name={site.name} resumeUrl={site.resumeUrl} email={site.email} />
+      <Navbar resumeUrl={site.resumeUrl} email={site.email} />
       <main>
         <Hero site={site} />
         <About about={about} site={site} />

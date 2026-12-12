@@ -12,9 +12,10 @@ export default function ScrollReveal({
 }) {
   const reduceMotion = useReducedMotion()
   const Component = motion[as] || motion.div
+  const StaticTag = as
 
   if (reduceMotion) {
-    return <div className={className}>{children}</div>
+    return <StaticTag className={className}>{children}</StaticTag>
   }
 
   return (
@@ -22,7 +23,7 @@ export default function ScrollReveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, amount: 0.2, margin: '0px 0px -8% 0px' }}
+      viewport={{ once, amount: 'some', margin: '0px 0px -4% 0px' }}
       transition={{ duration: 0.7, delay, ease: easings }}
     >
       {children}
@@ -42,7 +43,7 @@ export function Stagger({ children, className = '', delay = 0 }) {
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 'some' }}
       variants={{
         hidden: {},
         show: {
@@ -61,9 +62,10 @@ export function Stagger({ children, className = '', delay = 0 }) {
 export function StaggerItem({ children, className = '', as = 'div' }) {
   const reduceMotion = useReducedMotion()
   const Component = motion[as] || motion.div
+  const StaticTag = as
 
   if (reduceMotion) {
-    return <div className={className}>{children}</div>
+    return <StaticTag className={className}>{children}</StaticTag>
   }
 
   return (

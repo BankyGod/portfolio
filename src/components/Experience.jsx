@@ -5,7 +5,9 @@ export default function Experience({ experience }) {
     <section id="experience" className="scroll-mt-24 bg-navy py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <ScrollReveal className="mb-10 max-w-xl">
-          <p className="text-sm font-semibold text-accent-soft">Experience</p>
+          <p className="text-xs font-semibold tracking-[0.18em] text-accent-soft uppercase">
+            Experience
+          </p>
           <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,2.8rem)] font-bold tracking-tight text-ink">
             Where I&apos;ve been building
           </h2>
